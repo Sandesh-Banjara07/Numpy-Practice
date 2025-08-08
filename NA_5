@@ -1,0 +1,26 @@
+import numpy as np
+def remove_outlier(array):
+    np_data = np.array(array)
+    mean_data = np_data.mean()
+    std_data = np_data.std()
+
+    lower_bound = mean_data - 2 * std_data
+    upper_bound = mean_data + 2 * std_data
+
+    filtered_data = np_data[(np_data>=lower_bound) & (np_data <= upper_bound)]
+
+    return filtered_data
+
+test_data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, -50, 15, 12, 11]
+
+print(remove_outlier(test_data))
+
+
+
+
+
+
+
+
+
+

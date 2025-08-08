@@ -1,0 +1,57 @@
+import numpy as np
+
+def replace_invalid_values(arr, axis=None):
+   
+    if arr.ndim != 2:
+        raise ValueError("Input must be 2D array")
+    
+    result = arr.copy().astype(float)
+    mask = (result == -999)
+    
+    if axis is None:
+        # Overall mean
+        result[mask] = np.mean(result[~mask])
+    elif axis == 0:
+        # Row mean
+        for i in range(result.shape[0]):
+            row_mask = mask[i, :]
+            if np.any(row_mask):
+                result[i, row_mask] = np.mean(result[i, ~row_mask])
+    elif axis == 1:
+        # Column mean
+        for j in range(result.shape[1]):
+            col_mask = mask[:, j]
+            if np.any(col_mask):
+                result[col_mask, j] = np.mean(result[~col_mask, j])
+    
+    return result
+
+
+if __name__ == "__main__":
+    test_array = np.array([
+        [1, 2, -999, 4],
+        [5, -999, 7, 8],
+        [-999, 10, 11, -999]
+    ])
+    
+
+    print(test_array)
+    
+    print(replace_invalid_values(test_array, axis=None))
+    
+
+    print(replace_invalid_values(test_array, axis=0))
+    
+   
+    print(replace_invalid_values(test_array, axis=1))
+        
+        
+        
+
+    
+
+
+
+
+
+
